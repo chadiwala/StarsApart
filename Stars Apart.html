@@ -1,0 +1,427 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Stars Apart</title>
+<meta name="claude:search" content="An illustrated scrolling story about two strangers, leading into an anonymous letter site. Earth, hand-drawn villages, two stars, a flying envelope and a mailbox. Write a letter or open your mailbox.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* one midnight storybook: six pinned scenes, then the app */
+:root{color-scheme:dark;--night:#100c33;--plum:#3d2170;--pink:#ff6fb1;--sun:#ffc93c;--aqua:#46d6d0;--lilac:#cdb6ff;--paper:#fff6e8;--ink:#2a1d4e;--text:#f7efff;--soft:#d5c6f2}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font:300 17px/1.6 'Josefin Sans','Trebuchet MS',sans-serif}
+h1,h2,.logo{font-family:'Young Serif',Georgia,serif;font-weight:400}
+#backdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.top{position:absolute;z-index:3;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{color:#ffe3ae;font-size:21px}
+.scene{position:relative;height:230vh;z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);padding:70px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));opacity:var(--o,1)}
+.words{text-align:center;max-width:620px;margin:auto;position:relative;z-index:2}
+.words h1,.words h2{font-size:clamp(31px,7.6vw,62px);line-height:1.12;margin:0 0 12px;text-wrap:balance;color:#fdf3ff;text-shadow:0 0 14px #c89bffcc,0 0 40px #a56cff88}
+.words p{color:#ffe8bd;margin:0 auto;max-width:440px}
+.art{width:100%;height:100%;min-height:0;overflow:visible;display:block}
+.hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:14px;color:var(--soft);opacity:calc(1 - var(--p,0)*6)}
+/* Earth */
+.spin{animation:spin 36s linear infinite}
+@keyframes spin{from{transform:translateX(-360px)}to{transform:translateX(0)}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 10px}}
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+/* scene 5 */
+.post{position:relative;min-height:0}
+.letter{position:absolute;left:50%;top:0;width:min(100%,400px);max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:14px 24px 12px 22px;padding:14px 22px;font:500 clamp(19px,2.9vh,25px)/1.25 'Cormorant Garamond',Georgia,serif;box-shadow:6px 7px 0 var(--pink),0 20px 50px #0009;transform:translate(-50%,calc((1 - var(--l,0))*60vh)) rotate(calc((1 - var(--l,0))*-9deg));opacity:var(--l,0);z-index:2}
+.letter p{margin:0 0 8px}.letter small{font:300 13px 'Josefin Sans',sans-serif;display:block;opacity:.7}
+/* finale + app */
+.finale{height:auto;min-height:100vh}
+.finale .stage{position:relative;height:auto;min-height:100vh;grid-template-rows:auto auto auto;align-content:center;gap:16px}
+.finale .art{height:46vh}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:600 16px 'Josefin Sans','Trebuchet MS',sans-serif;border:2px solid transparent;border-radius:99px;padding:12px 24px;cursor:pointer;background:linear-gradient(100deg,var(--sun),var(--pink));color:var(--ink)}
+button.ghost{background:transparent;color:inherit;border-color:currentColor;font-weight:400;font-size:14px;padding:7px 14px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+#app{position:relative;z-index:2;min-height:100vh;background:linear-gradient(var(--night),#2c2a6e 220px,#173e6b 700px,var(--night));padding-bottom:130px}
+.wrap{max-width:620px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#app>svg{display:block;width:100%;height:150px}
+#view h2{font-size:32px;line-height:1.2;margin:28px 0 16px;text-align:center}
+.tabs{text-align:center;margin-bottom:16px}
+.paper{background:var(--paper);color:var(--ink);border-radius:28px;padding:22px;box-shadow:6px 7px 0 var(--pink),0 20px 40px #0006}
+.card{margin:0 0 22px}.card p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 24px/1.3 'Cormorant Garamond',Georgia,serif}
+textarea,input[type=text],input[type=email],input[type=password]{width:100%;background:transparent;color:inherit;font:400 18px/1.6 'Josefin Sans',sans-serif;border:0;border-radius:12px;resize:vertical}
+input{border:2px dashed #9d87cd88!important;padding:8px 12px;margin:6px 0}
+textarea{font:500 25px/1.35 'Cormorant Garamond',Georgia,serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.env{display:block;width:100%;aspect-ratio:8/5;position:relative;margin:0 0 20px;border:0;border-radius:18px;padding:0;overflow:hidden;color:var(--text);background:radial-gradient(circle at 72% 28%,#ffd36ecc,transparent 32%),radial-gradient(circle at 16% 80%,#c04f9fcc,transparent 44%),radial-gradient(circle at 36% 30%,#38b7c9aa,transparent 40%),#241f63}
+.env svg{position:absolute;inset:0;width:100%;height:100%}
+.env b{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px;border-radius:46% 54% 50% 50%;background:#e3d6f4;border:6px double #9c86bd;display:grid;place-items:center;font-size:30px;color:var(--ink)}
+.env span{position:absolute;bottom:10px;left:0;right:0;font-size:14px;text-shadow:0 1px 6px #000}
+.env.new{animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px #ffc93ccc}}
+.status{font-size:14px;margin-top:10px;font-weight:600}
+.reply{border-top:2px dotted #7d67ad77;margin-top:12px;padding-top:10px}
+.empty{text-align:center;color:var(--soft);padding:30px 10px}
+.demo{border:1.5px dashed var(--sun);border-radius:16px;padding:8px 14px;font-size:14px;text-align:center}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;right:10px;max-width:460px;margin:auto;display:flex;justify-content:space-between;background:#1b1648f2;border:1px solid #ffffff2e;border-radius:99px;padding:6px;z-index:5;transition:translate .3s,visibility .3s}
+nav.away{translate:0 160%;visibility:hidden}
+nav button{background:transparent;color:var(--soft);font-weight:400;font-size:15px;padding:10px 12px}
+nav button[aria-current=true]{background:var(--paper);color:var(--ink);font-weight:600}
+#toast{position:fixed;bottom:100px;left:16px;right:16px;max-width:420px;margin:auto;background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;text-align:center;z-index:9;font-weight:400}
+.fly{position:fixed;left:50%;top:40%;width:130px;z-index:8;pointer-events:none;animation:throw 1.7s ease-in forwards}
+@keyframes throw{40%{transform:translate(20%,-170px) rotate(-25deg)}100%{transform:translate(120vw,-60vh) rotate(-10deg) scale(.2);opacity:0}}
+details{margin-top:30px;font-size:15px;color:var(--soft);text-align:center}
+#s5 .stage{grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)}
+@media(min-width:900px) and (min-height:500px){.scene:not(.finale) .stage,#s5 .stage{grid-template-columns:1fr 1.2fr;grid-template-rows:minmax(0,1fr);gap:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.scene{height:auto}.stage{position:relative;height:100vh;opacity:1}.hint{display:none}}
+
+/* cinematic layer: ink blue, ivory, one warm gold */
+:root{--night:#05071a;--gold:#f2cd8f;--paper:#f7f1e6;--ink:#1c1b33;--soft:#b9bdda}
+html,body{background:var(--night)}
+#space,#glow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.logo{color:var(--text);letter-spacing:.02em}
+#story{position:relative;height:520vh;z-index:1}
+#story .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.beat{position:absolute;left:0;right:0;top:13%;padding:0 22px;text-align:center;opacity:0}
+.beat h1,.beat h2,.end h2{font-size:clamp(30px,7.4vw,58px);line-height:1.14;margin:0 0 14px;text-wrap:balance;font-weight:400;text-shadow:0 2px 30px #000c}
+.beat p,.end p{max-width:420px;margin:auto;color:var(--soft);text-shadow:0 1px 12px #000}
+@media(min-width:900px){#story .beat{right:52%;left:4%;top:34%}}
+#story .letter{top:50%;left:50%;width:min(88%,420px);max-height:84%;padding:30px 28px;border-radius:4px;font-size:clamp(20px,3vh,26px);font-style:italic;box-shadow:0 0 90px #f2cd8f66,0 30px 70px #000c;transform:translate(-50%,calc(-50% + (1 - var(--l,0))*50px)) scale(calc(.92 + var(--l,0)*.08));opacity:var(--l,0);visibility:var(--v,hidden)}
+.letter small{font-style:normal}
+.end{position:relative;z-index:1;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px;padding:60px 22px;background:radial-gradient(ellipse 70% 40% at 50% 55%,#f2cd8f22,transparent)}
+button{background:var(--paper);color:var(--ink);box-shadow:0 0 28px #f2cd8f55}
+button.ghost{box-shadow:none;border-color:#ffffff55}
+#app{background:linear-gradient(transparent,#0b0f2e 180px,#0b0f2e);padding-top:40px}
+.paper{border-radius:8px;box-shadow:0 24px 60px #0009}
+.env{border-radius:8px;border:1px solid #f2cd8f66;background:radial-gradient(circle at 50% 50%,#3a3566,#12163c 70%)}
+.env b{border:1px solid #fff5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7b5,#b98a45);box-shadow:0 4px 14px #000a}
+.env.new{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 40px #f2cd8f88}}
+nav{background:#0d1130ee}
+nav button{background:transparent;color:var(--soft);box-shadow:none}nav button[aria-current=true]{background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){#story{height:auto}#story .pin{position:static;height:auto;overflow:visible;padding-top:90px}#story .beat,#story .letter{position:relative;top:auto;left:auto;right:auto;opacity:1;visibility:visible;transform:none;margin:0 auto 70px}}
+/* the sentence, the bottle, the sea */
+.beat{pointer-events:none}.beat button{pointer-events:auto}#story .letter{z-index:3}
+#story{height:640vh}
+.beat b{color:#fff;font-weight:600}
+.beat button{margin-top:22px}.beat small{display:block;margin-top:12px;color:var(--soft);font-size:13px}
+.beat.manifesto{top:12%}
+.manifesto h2{font-size:clamp(36px,10vw,82px);line-height:1.12;max-width:900px;margin:auto}
+.manifesto span{display:block;opacity:var(--s,0);filter:blur(calc((1 - var(--s,0))*10px));translate:0 calc((1 - var(--s,0))*24px);margin-bottom:.35em}
+.manifesto span:nth-child(2){font-size:.62em;color:#d9dcf5}
+.manifesto em{font-style:normal;font-size:1.18em;color:var(--gold);text-shadow:0 0 24px #f2cd8faa,0 0 70px #f2cd8f66}
+@media(min-width:900px){#story .beat.manifesto{left:0;right:0;top:14%}}
+.beat ol{list-style:none;padding:0;margin:18px auto 0;max-width:400px;counter-reset:n;text-align:left}
+.beat li{counter-increment:n;position:relative;padding-left:30px;margin-bottom:10px;color:var(--soft)}
+.beat li::before{position:absolute;left:0;top:-3px;content:counter(n);color:var(--gold);font:400 22px 'Young Serif',Georgia,serif}
+.ocean{position:absolute;left:0;right:0;bottom:0;height:38%;opacity:0;pointer-events:none}
+.wave{position:absolute;left:0;right:0;overflow:hidden}
+.wave svg{display:block;width:200%;height:100%;animation:drift 9s linear infinite}
+.wave.back{top:18%;bottom:0;fill:#163a6e}
+.wave.front{top:48%;bottom:0;fill:#0b2150e6;stroke:#8fd8ff66;stroke-width:2}
+.wave.front svg{animation-duration:6s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+.float-bottle{position:absolute;left:50%;top:30%;width:min(68%,340px);filter:drop-shadow(0 0 22px #8fe8ff77)}
+.float-bottle svg{display:block;width:100%}
+.creed{font:400 clamp(21px,5vw,30px)/1.5 'Young Serif',Georgia,serif;color:var(--gold);max-width:640px;margin:0;text-wrap:balance}
+/* the throw, after sending */
+.cast{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 70% 18%,#f2cd8f33,transparent 40%),linear-gradient(#05071a,#14204f);overflow:hidden;animation:castfade 5s forwards}
+.cast p{position:absolute;top:18%;left:24px;right:24px;text-align:center;font:400 28px/1.4 'Young Serif',Georgia,serif;opacity:0;animation:say 1s 2s forwards}
+.cast .ocean{opacity:1}
+.cast .float-bottle{width:200px;margin-left:-100px;animation:toss 3.2s cubic-bezier(.35,.1,.5,1) forwards}
+@keyframes toss{0%{transform:translate(-60vw,-20vh) rotate(-60deg)}35%{transform:translate(-10px,-42vh) rotate(160deg)}65%{transform:translate(0,12px) rotate(352deg)}100%{transform:translate(90px,-10px) rotate(348deg) scale(.55)}}
+@keyframes say{to{opacity:1}}
+@keyframes castfade{0%{opacity:0}6%,88%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.manifesto span{opacity:1;filter:none;translate:none}#story .ocean{position:relative;height:220px;opacity:1}.float-bottle{margin-left:-34%}}
+</style>
+
+<canvas id="space" aria-hidden="true"></canvas><canvas id="glow" aria-hidden="true"></canvas>
+<header class="top"><span class="logo">Stars Apart</span><button class="ghost" id="myBox">My mailbox</button></header>
+<section id="story"><div class="pin">
+  <div class="beat"><h1>One world. Billions of lives.</h1><p>Put your words in a bottle. The sea carries them to <b>one random stranger</b> somewhere on this planet.</p><button id="skip">Throw a bottle</button><small>or scroll to see why it matters</small></div>
+  <div class="beat"><h2>So many souls. So many paths never crossed.</h2><p>Every light down there is a story you may never hear.</p></div>
+  <div class="beat manifesto"><h2><span>We share one world.</span><span>Yet the chance that you and I will ever meet</span><span><em>is almost zero.</em></span></h2></div>
+  <div class="beat"><h2>But a bottle can cross that distance.</h2><ol><li><b>Write</b> what you wish someone had told you.</li><li><b>Throw</b> it into the sea.</li><li>It reaches <b>one random stranger</b>. And one may reach you.</li></ol></div>
+  <div class="beat"><h2>Nothing is a coincidence.</h2><p>Out of eight billion people, these words were written to find you.</p></div>
+  <div class="ocean" aria-hidden="true"><div class="wave back"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 40q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg></div><div class="float-bottle"><svg viewBox="0 0 300 120" aria-hidden="true"><defs><linearGradient id="gl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fffb" stop-opacity=".55"/><stop offset=".35" stop-color="#8fd8d2" stop-opacity=".16"/><stop offset=".8" stop-color="#4aa9b8" stop-opacity=".3"/><stop offset="1" stop-color="#d9fff8" stop-opacity=".55"/></linearGradient><linearGradient id="pp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#cdbb93"/></linearGradient></defs>
+<rect x="42" y="42" width="140" height="36" rx="7" fill="url(#pp1)"/><path d="M108 40q7 20 0 40m8-40q7 20 0 40" stroke="#b8864a" stroke-width="3" fill="none"/>
+<path d="M22 22H178C206 22 212 46 238 47H266V73H238C212 74 206 98 178 98H22C8 98 8 22 22 22Z" fill="url(#gl1)" stroke="#d5fbf5" stroke-width="2"/>
+<path d="M30 32H170q18 2 30 13" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/><path d="M34 88H172" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+<rect x="262" y="43" width="9" height="34" rx="3" fill="#bff3ea" opacity=".8"/><rect x="269" y="48" width="24" height="24" rx="5" fill="#b98756"/></svg></div><div class="wave front"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 40q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H0Z"/></svg></div></div>
+  <article class="letter"><p>Hey, stranger.</p><p>I don’t know what today looks like for you, but I hope you find a reason to smile.</p><p>Whatever you’re going through, I hope things get a little easier.</p><p>Someone, somewhere, is wishing you well.</p><small>An example letter</small></article>
+</div></section>
+<section class="end"><p class="creed">We share one world. The chance we ever meet is almost zero.<br>And still, a letter can find you.</p><div><h2>Maybe, today, a letter is meant for you.</h2><p>Send a little kindness into the universe. You never know whose day you might change.</p></div>
+  <div class="cta"><button id="start">Send your first message</button><button class="ghost" id="openBox">Open my mailbox</button></div></section>
+<div id="app">
+  <main class="wrap">
+    <div class="demo" id="demo" hidden>Preview mode: letters stay on your device and replies are examples.</div>
+    <section id="view" aria-live="polite" style="scroll-margin-top:10px"></section>
+    <details id="account"><summary>Register or sign in to keep your mailbox</summary>
+      <p>Optional. Your email is never shown to anyone you write to.</p>
+      <input type="email" id="email" placeholder="Email" aria-label="Email" autocomplete="email">
+      <input type="password" id="pass" placeholder="Password, 8+ characters" aria-label="Password" autocomplete="current-password">
+      <div class="cta"><button id="signup">Register</button><button class="ghost" id="signin">Sign in</button></div>
+    </details>
+    <details><summary>Mailbox key</summary>
+      <p>Anyone with this key can read your letters, so keep it to yourself.</p>
+      <button class="ghost" id="copyKey">Copy my key</button>
+      <input type="text" id="keyIn" placeholder="Paste an old key" aria-label="Old mailbox key">
+      <button class="ghost" id="useKey">Restore mailbox</button>
+    </details>
+  </main>
+</div>
+<nav class="away">
+  <button data-v="write">Write</button><button data-v="inbox">Inbox</button><button data-v="sent">Sent</button><button data-v="wall">Starwall</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<script>
+(()=>{
+const C=window.CONFIG||{}, LIVE=!!(C.url&&C.key);
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return this['_'+k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){this['_'+k]=v}}};
+let token=store.get('token');
+if(!token){token=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');store.set('token',token)}
+const CRISIS=/(انتحر|انتحار|أنتحر|انهي حياتي|أنهي حياتي|ابي اموت|أبي أموت|ابغى اموت|أبغى أموت|ودي اموت|ودي أموت|suicide|kill myself)/i;
+const CONTACT=/(https?:\/\/|www\.|@[a-z0-9_.]{3,}|[0-9٠-٩][0-9٠-٩ -]{6,})/i;
+const ERR={crisis:"You matter more than any letter, so we didn't send this one. Please talk to someone you trust now. If you are in danger, call 911 or your local emergency number.",contact:'No phone numbers, handles or links, so everyone stays safe.',limit:'That\'s 5 letters today. Come back tomorrow 🤍',length:'Write a little more (or trim it if it\'s long).',blocked:'Sending is paused because your letters were reported.'};
+
+/* خلفية تجريبية لما ما فيه قاعدة بيانات */
+let demo;try{demo=JSON.parse(store.get('demo-en'))}catch(e){}
+demo=demo||{inbox:[{id:'ex1',body:'(Example) Dear stranger, I do not know what today did to you, but God forgets no one. Eat something warm and sleep early. Tomorrow will be softer.',allow_publish:true}],sent:[]};
+const save=()=>store.set('demo-en',JSON.stringify(demo));
+function local(fn,a){
+  if(fn==='get_state'){demo.sent.forEach(l=>{const s=(Date.now()-l.t)/1000;l.status=s>30?'read':s>8?'delivered':'traveling';l.hearted=s>30});return demo}
+  if(fn==='send_letter'){demo.sent.unshift({id:'s'+Date.now(),t:Date.now(),body:a.p_body,status:'traveling'});save();return}
+  if(fn==='wall')return demo.inbox.filter(l=>l.published).map(l=>({id:l.id,body:l.body}));
+  const l=demo.inbox.find(x=>x.id===a.p_id);
+  if(l){const k=a.p_action;if(k==='read')l.read_at=1;if(k==='heart')l.hearted=true;if(k==='save')l.saved=!l.saved;if(k==='reply')l.reply=a.p_text;if(k==='publish')l.published=true;if(k==='ask')l.reveal_asked=true;if(k==='report')demo.inbox=demo.inbox.filter(x=>x!==l);save()}
+}
+async function api(fn,args={}){
+  args={p_token:token,...args};
+  if(!LIVE)return local(fn,args);
+  const r=await fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const t=await r.text();const d=t?JSON.parse(t):null;
+  if(!r.ok)throw new Error(d&&d.message||'net');
+  return d;
+}
+const fail=e=>toast(ERR[e.message]||'We could not reach the sea. Check your connection and try again.',e.message==='crisis'?15000:4000);
+let tt;function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(Boolean));return e};
+const btn=(label,fn,cls='ghost')=>el('button',{className:cls,textContent:label,onclick:fn});
+const card=(...k)=>el('article',{className:'paper card'},...k);
+let savedOnly=false,view='write',state={inbox:[],sent:[]},open=null,draft='',seq=0;
+const V=$('#view');
+async function act(id,action,text){try{await api('act',{p_id:id,p_action:action,p_text:text||null});await render()}catch(e){fail(e)}}
+
+function letter(l){
+  const c=card(el('p',{textContent:l.body}));
+  if(l.reply)c.append(el('div',{className:'reply',textContent:'Your reply: '+l.reply}));
+  else{const i=el('input',{type:'text',maxLength:300,placeholder:'Send one kind reply'});c.append(i,btn('Send reply',()=>act(l.id,'reply',i.value)))}
+  if(l.handle)c.append(el('div',{className:'reply',textContent:'The writer shared: '+l.handle}));
+  c.append(el('div',{className:'row'},
+    btn(l.saved?'★ Saved':'☆ Keep this letter',()=>act(l.id,'save')),
+    btn(l.hearted?'💗 Heart sent':'🤍 This touched me',()=>act(l.id,'heart')),
+    l.allow_publish&&btn(l.published?'On the Starwall':'Add to Starwall',()=>act(l.id,'publish')),
+    !l.handle&&btn(l.reveal_asked?'Request sent':'Who are you?',()=>act(l.id,'ask')),
+    btn('Report',function(){if(this.dataset.sure)act(l.id,'report');else{this.dataset.sure=1;this.textContent='Tap again to confirm'}}),
+    btn('Close',()=>{open=null;render()})));
+  return c;
+}
+function envelope(l){
+  const b=el('button',{className:'env'+(l.read_at?'':' new'),onclick:()=>{open=l.id;l.read_at?render():act(l.id,'read')}});
+  b.innerHTML='<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 32 100 0M0 60 40 27M100 60 60 27" fill="none" stroke="#fff6" stroke-width=".6"/></svg><b>☾</b>';
+  b.append(el('span',{textContent:l.read_at?'A letter you read':'A stranger wrote to you. Open it'}));return b;
+}
+const STATUS={drifting:'🌊 Drifting, waiting for someone',traveling:'🍾 On its way to someone',delivered:'📬 Arrived, not opened yet',read:'✨ Read ✓✓'};
+
+async function render(){
+  const my=++seq;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+  if(view==='write'){
+    const ta=el('textarea',{rows:6,maxLength:600,value:draft,placeholder:'Dear stranger…',oninput:()=>{draft=ta.value;n.textContent=draft.length+' / 600'}});
+    ta.setAttribute('aria-label','Your letter');
+    const n=el('small',{textContent:draft.length+' / 600'}), ck=el('input',{type:'checkbox'});
+    const go=btn('Throw it into the sea 🌊',async()=>{
+      const b=draft.trim();
+      const bad=b.length<10?'length':CRISIS.test(b)?'crisis':CONTACT.test(b)?'contact':null;
+      if(bad)return fail({message:bad});
+      go.disabled=true;
+      try{await api('send_letter',{p_body:b,p_allow:ck.checked});draft='';
+        const f=el('div',{className:'cast',innerHTML:$('#story .ocean').innerHTML.replace(/gl1/g,'gl2').replace(/pp1/g,'pp2')+'<p>Your bottle is on its way to someone you have never met.</p>'});
+        f.querySelector('.float-bottle').removeAttribute('style');const o=el('div',{className:'ocean'});o.append(...[...f.children].slice(0,3));f.prepend(o);
+        document.body.append(f);setTimeout(()=>f.remove(),5000);
+        render()}
+      catch(e){fail(e);go.disabled=false}
+    },'');
+    V.replaceChildren(el('h2',{textContent:'Write to someone you don\'t know'}),el('p',{className:'empty',textContent:'Your bottle goes to one random stranger. You will not choose who, and neither will we.'}),card(ta,el('div',{className:'row'},el('label',{},ck,' They may share it (without my name)'),n),el('div',{className:'row'},go)));
+    return;
+  }
+  try{
+    if(view==='wall'){
+      const w=await api('wall');if(my!==seq)return;
+      V.replaceChildren(el('h2',{textContent:'Letters that touched someone'}),...(w.length?w.map(l=>card(el('p',{textContent:l.body}),l.mine&&el('div',{className:'status',textContent:'🥹 This one is yours. It reached someone'}))):[el('div',{className:'empty',textContent:'No stars here yet. Shared letters will light up this wall.'})]));
+      return;
+    }
+    state=await api('get_state');if(my!==seq)return;
+  }catch(e){return fail(e)}
+  if(view==='inbox'){
+    const list=state.inbox.filter(l=>!savedOnly||l.saved);
+    V.replaceChildren(el('h2',{textContent:'Your mailbox'}),el('div',{className:'tabs'},btn(savedOnly?'Show all letters':'Show kept letters',()=>{savedOnly=!savedOnly;render()})),...(list.length?list.map(l=>open===l.id?letter(l):envelope(l)):[el('div',{className:'empty',textContent:savedOnly?'No kept letters yet.':'Quiet sea for now. Come back tonight 🌙'})]));
+  }else{
+    V.replaceChildren(el('h2',{textContent:'Your letters at sea'}),...(state.sent.length?state.sent.map(l=>{
+      const c=card(el('p',{textContent:l.body}),el('div',{className:'status',textContent:STATUS[l.status]}));
+      if(l.hearted)c.append(el('div',{className:'status',textContent:'💗 Your letter touched them'}));
+      if(l.reply)c.append(el('div',{className:'reply',textContent:'Their reply: '+l.reply}));
+      if(l.handle)c.append(el('div',{className:'reply',textContent:'You shared: '+l.handle}));
+      else if(l.reveal_asked){const i=el('input',{type:'text',maxLength:60,placeholder:'Your name or handle, if you like'});c.append(el('div',{className:'reply',textContent:'They want to know who you are. Share only if you feel comfortable.'}),i,btn('Share',()=>act(l.id,'reveal',i.value)))}
+      if(l.published)c.append(btn('Remove from Starwall',()=>act(l.id,'unpublish')));
+      return c}):[el('div',{className:'empty',textContent:'Nothing sent yet. Your first one could change a day.'})]));
+  }
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;open=null;render().then(()=>V.scrollIntoView({behavior:'smooth'}))});
+$('#copyKey').onclick=()=>navigator.clipboard.writeText(token).then(()=>toast('Key copied')).catch(()=>{$('#keyIn').value=token;$('#keyIn').select()});
+$('#useKey').onclick=()=>{const k=$('#keyIn').value.trim();if(!/^[0-9a-f]{64}$/.test(k))return toast('That key is incomplete');token=k;store.set('token',k);toast('Mailbox restored');render()};
+/* ---- the film ---- */
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),span=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* coarse coastlines: lon,lat pairs */
+const LAND=[
+'-17,15 -16,21 -10,30 -6,36 10,37 11,33 20,31 25,32 32,31 34,28 37,21 43,12 51,12 48,5 40,-3 41,-15 35,-24 28,-33 18,-34 12,-18 14,-6 9,-1 9,4 -8,4 -13,9',
+'-9,37 -9,43 -2,44 -5,48 2,51 8,54 8,57 11,56 6,62 14,69 26,71 40,66 60,69 75,73 105,78 140,73 180,69 180,65 163,60 156,51 156,57 142,59 135,54 141,48 130,42 129,35 126,37 121,40 122,31 115,23 108,21 109,12 105,9 100,13 104,1 98,8 97,17 90,22 86,20 80,13 77,8 72,20 66,25 57,25 49,30 48,30 40,37 36,36 30,36 27,37 26,40 23,40 23,36 19,42 13,46 18,40 16,38 10,44 3,43 -2,37',
+'35,30 39,22 43,13 52,16 60,22 56,26 51,24 48,30 39,32 36,32',
+'-168,66 -156,71 -125,70 -95,72 -80,68 -94,59 -82,52 -78,62 -64,60 -56,52 -66,45 -70,42 -76,35 -81,31 -80,25 -84,30 -97,28 -97,22 -87,21 -88,16 -83,9 -78,8 -86,12 -95,16 -106,23 -115,32 -124,40 -124,48 -135,58 -152,60 -165,55',
+'-78,8 -60,10 -50,0 -35,-6 -39,-15 -48,-26 -58,-35 -65,-42 -68,-55 -75,-50 -71,-30 -70,-18 -81,-5',
+'113,-22 122,-17 131,-12 137,-15 142,-11 153,-27 150,-37 140,-38 131,-32 115,-34',
+'-55,60 -44,60 -20,70 -20,82 -45,83 -70,78 -55,70','-5,50 1,51 -2,56 -5,58','130,31 136,35 141,36 142,45 137,37','44,-12 50,-15 47,-25 43,-22','95,5 106,-6 98,0','105,-6 115,-8 106,-7','109,1 118,7 119,1 116,-4 110,-3','131,-1 150,-9 141,-9'
+].map(s=>s.split(' ').map(q=>q.split(',').map(Number)));
+const CITY=[[46.7,24.7,9],[39.2,21.5,7],[50.1,26.4,6],[39.8,21.4,6],[55.3,25.2,8],[51.5,25.3,5],[48,29.4,5],[31.2,30,9],[29,41,8],[35.9,31.9,5],[44.4,33.3,6],[51.4,35.7,8],[3,36.7,5],[-7.6,33.6,6],[10.2,36.8,4],[32.5,15.6,4],[3.4,6.5,7],[36.8,-1.3,5],[28,-26,6],[0,51.5,8],[2.3,48.9,8],[13.4,52.5,6],[-3.7,40.4,6],[12.5,41.9,6],[37.6,55.7,8],[72.9,19,9],[77.2,28.6,9],[67,25,7],[90.4,23.8,7],[100.5,13.8,7],[106.8,-6.2,8],[103.8,1.3,6],[116.4,39.9,9],[121.5,31.2,9],[114,22.3,8],[127,37.5,8],[139.7,35.7,10],[151,-34,6],[-74,40.7,9],[-87.6,41.9,7],[-118,34,8],[-99,19.4,8],[-46.6,-23.5,9],[-58.4,-34.6,7],[-77,-12,5],[-79,43.7,6]];
+function earthMap(){
+  const c=document.createElement('canvas');c.width=2048;c.height=1024;const g=c.getContext('2d');
+  const X=l=>(l+180)/360*2048,Y=a=>(90-a)/180*1024;
+  g.fillStyle='#000';g.fillRect(0,0,2048,1024);g.fillStyle='#f00';
+  LAND.forEach(p=>{g.beginPath();p.forEach(([l,a],i)=>i?g.lineTo(X(l),Y(a)):g.moveTo(X(l),Y(a)));g.fill()});
+  g.globalCompositeOperation='lighter';
+  const dot=(x,y,r,a)=>{g.fillStyle=`rgba(0,255,0,${a})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+  CITY.forEach(([l,a,s])=>{const x=X(l),y=Y(a);dot(x,y,s*.45,.9);dot(x,y,s*1.7,.13);
+    for(let i=0;i<s*26;i++){const d=Math.pow(rnd(),1.7)*s*6,q=rnd()*7;dot(x+Math.cos(q)*d,y+Math.sin(q)*d*.7,rnd()*1.1+.3,rnd()*.6+.15)}});
+  return c;
+}
+const space=$('#space'),glow=$('#glow'),g2=glow.getContext('2d');
+const gl=space.getContext('webgl',{alpha:false,antialias:false});
+let U={},W=0,H=0;
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
+uniform sampler2D map;uniform vec2 res,c,rot;uniform float R,A,T;
+float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+  vec3 col=mix(vec3(.016,.022,.085),vec3(.07,.045,.16),px.y/res.y);
+  col+=vec3(.12,.07,.22)*pow(fbm(vec3(px/res.y*2.4,1.)),3.);
+  vec2 d=(px-c)/R;d.y=-d.y;float r=length(d);
+  vec3 halo=vec3(.25,.55,1.)*exp(-max(r-1.,0.)*13.)*.55+vec3(.45,.3,.9)*exp(-max(r-1.,0.)*3.5)*.18;
+  if(r<1.){
+    vec3 v=vec3(d,sqrt(1.-r*r));
+    float y=v.y*cos(rot.y)+v.z*sin(rot.y),z=v.z*cos(rot.y)-v.y*sin(rot.y);
+    float lat=asin(clamp(y,-1.,1.)),lon=rot.x+atan(v.x,z);
+    vec3 geo=vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon));
+    vec2 uv=vec2(lon/6.2831853+.5,.5-lat/3.14159265);
+    vec2 w=(vec2(fbm(geo*14.),fbm(geo*14.+7.))-.5)*.022;
+    vec4 m=texture2D(map,uv+w);
+    float land=smoothstep(.35,.65,m.r),tex=fbm(geo*9.);
+    float sun=clamp(dot(v,normalize(vec3(-.85,.45,.28))),0.,1.);
+    vec3 ocean=mix(vec3(.012,.04,.12),vec3(.05,.26,.52),sun);
+    vec3 ground=mix(vec3(.04,.055,.1),mix(vec3(.16,.34,.22),vec3(.58,.46,.3),smoothstep(.4,.62,tex)),sun);
+    vec3 e=mix(ocean,ground,land);
+    float cl=smoothstep(.52,.78,fbm(geo*4.+vec3(T*.008,0,0)+fbm(geo*7.)));
+    e=mix(e,vec3(.1,.13,.24)+vec3(.8)*sun,cl*.55);
+    float g=texture2D(map,uv).g*(.65+.7*n(geo*260.));
+    e+=vec3(1.,.72,.34)*g*1.9*(1.-sun*.85)*(1.-cl*.5);
+    e+=vec3(.3,.6,1.)*pow(1.-v.z,2.6)*(.35+sun);
+    e+=vec3(1.,.5,.3)*exp(-abs(sun-.04)*18.)*.05;
+    float aa=smoothstep(1.,1.-2./R,r);
+    col=mix(col,mix(col+halo,e,aa),A);
+  } else col+=halo*A;
+  gl_FragColor=vec4(col+(h(vec3(px,1.))-.5)/128.,1.);
+}`));
+  gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,earthMap());
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    ['res','c','rot','R','A','T'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  }
+}
+const STARS=Array.from({length:260},()=>({x:rnd(),y:rnd(),z:rnd()*.9+.1,f:rnd()*7}));
+function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,1.6);[space,glow].forEach(c=>{c.width=W*d;c.height=H*d});g2.setTransform(d,0,0,d,0,0);if(gl)gl.viewport(0,0,space.width,space.height)}
+const orb=(x,y,r,rgb,a)=>{const g=g2.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.12,`rgba(${rgb},${a*.9})`);g.addColorStop(1,`rgba(${rgb},0)`);g2.fillStyle=g;g2.fillRect(x-r,y-r,r*2,r*2)};
+const beats=[...document.querySelectorAll('.beat')],sheet=$('#story .letter');
+const WIN=[[-1,0,.1,.14],[.15,.18,.25,.28],[.3,.33,.49,.52],[.53,.56,.69,.72],[.73,.76,.86,.89]];
+const lines=[...document.querySelectorAll('.manifesto span')],ocean=$('#story .ocean'),boat=$('#story .float-bottle');
+function frame(t){
+  const T=calm.matches?0:t/1000,box=$('#story').getBoundingClientRect();
+  const p=calm.matches?0:clamp(-box.top/Math.max(1,box.height-H));
+  beats.forEach((b,i)=>{if(calm.matches){b.style.opacity=1;return}const [a,c,d,e]=WIN[i],o=Math.min(span(p,a,c),1-span(p,d,e));b.style.opacity=o;b.style.visibility=o>.01?"visible":"hidden";b.style.transform=`translateY(${(1-o)*18}px)`});
+  const L=calm.matches?1:span(p,.9,.95);sheet.style.setProperty('--l',L);sheet.style.setProperty('--v',L>.01?'visible':'hidden');
+  const wide=W>=900,z=span(p,.11,.26),gone=span(p,.27,.33),back=clamp((box.bottom<H?1:0));
+  if(gl&&U.res){
+    const d=space.width/W,R0=wide?H*.34:Math.min(W*.43,H*.27);
+    const R=mix(R0,R0*2.7,z)*mix(1,.5,gone),cx=mix(wide?W*.7:W*.5,W*.5,z),cy=mix(wide?H*.52:H*.66,H*.74,z);
+    const lon=mix(32+22*Math.sin(T*.07),46,z),lat=mix(20,25,z);
+    gl.uniform2f(U.res,space.width,space.height);gl.uniform2f(U.c,cx*d,cy*d);gl.uniform1f(U.R,R*d);
+    gl.uniform2f(U.rot,lon*Math.PI/180,lat*Math.PI/180);gl.uniform1f(U.A,(1-gone)*(back?0:1));gl.uniform1f(U.T,T);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  g2.clearRect(0,0,W,H);g2.globalCompositeOperation='lighter';
+  STARS.forEach(s=>{const y=((s.y*H-scrollY*s.z*.12)%H+H)%H,a=(.25+.55*s.z)*(.75+.25*Math.sin(T*1.4+s.f));g2.fillStyle=`rgba(222,230,255,${a})`;g2.beginPath();g2.arc(s.x*W,y,s.z*1.3,0,7);g2.fill()});
+  /* two strangers */
+  lines.forEach((l,i)=>l.style.setProperty('--s',calm.matches?1:span(p,.31+i*.045,.355+i*.045)));
+  if(!calm.matches){const sea=span(p,.5,.56)*(1-span(p,.7,.74)),fly=span(p,.54,.63),away=span(p,.65,.73);ocean.style.opacity=sea;
+    boat.style.transform=`translate(calc(-50% + ${mix(-W*.75,0,fly)+away*W*.3}px),${-Math.sin(fly*Math.PI)*H*.16+Math.sin(T*1.6)*7*fly-away*20}px) rotate(${mix(-200,-14,fly)+Math.sin(T*1.1)*4}deg) scale(${1-away*.6})`}
+  const seen=span(p,.3,.36)*(1-span(p,.89,.93))*(1-span(p,.5,.54)*(1-span(p,.7,.74)));
+  if(seen>0&&!calm.matches){
+    const mx=wide&&p>.72&&L<.01?W*.71:W*.5,my=H*.74,at=(side,k)=>{const q=ease(clamp(k)),rad=1-q,ang=(side>0?0:Math.PI)+q*3.6;return [mx+Math.cos(ang)*rad*W*(wide?.23:.38)+Math.sin(T*.8+side)*5*rad+side*10*q*(1-span(p,.82,.85)),my+Math.sin(ang)*rad*H*.2+side*H*.07*rad+Math.cos(T+side)*5*rad]};
+    const k=clamp((p-.73)/.1),met=span(p,.82,.845);
+    [[1,'255,190,130'],[-1,'140,200,255']].forEach(([s,rgb])=>{
+      for(let i=28;i>0;i--){const j=k-i*.014;if(j<=0)continue;const [x,y]=at(s,j);orb(x,y,9*(1-i/30)+2,rgb,.3*(1-i/30)*seen)}
+      const [x,y]=at(s,k);orb(x,y,46+met*20,rgb,seen)});
+    if(met>0){const boom=span(p,.83,.91);orb(mx,my,60+boom*Math.max(W,H)*.5,'255,214,150',(1-boom*.85)*met*seen*.9);
+      g2.strokeStyle=`rgba(255,230,190,${(1-boom)*seen})`;g2.lineWidth=1.5;g2.beginPath();g2.arc(mx,my,boom*Math.min(W,H)*.6,0,7);g2.stroke();
+      for(let i=0;i<70;i++){const a=i*2.39996,r=boom*(60+(i*47)%260);orb(mx+Math.cos(a)*r,my+Math.sin(a)*r+boom*boom*30,5,'255,214,150',(1-boom)*seen)}}
+  }
+  g2.globalCompositeOperation='source-over';
+  $('nav').classList.toggle('away',$('#app').getBoundingClientRect().top>H*.55);
+}
+let last=0;
+function loop(t){requestAnimationFrame(loop);const rest=$('#story').getBoundingClientRect().bottom<0;if(document.hidden||(rest||calm.matches)&&t-last<200)return;last=t;frame(t)}
+addEventListener('resize',size);size();requestAnimationFrame(loop);
+const go=v=>{view=v;open=null;render().then(()=>$('#app').scrollIntoView())};
+$('#skip').onclick=()=>go('write');$('#start').onclick=()=>go('write');$('#openBox').onclick=$('#myBox').onclick=()=>go('inbox');
+/* ---- optional account: the mailbox key travels with the login ---- */
+async function auth(path,body){
+  const res=await fetch(C.url.replace(/\/$/,'')+'/auth/v1/'+path,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await res.json();if(!res.ok)throw new Error(j.msg||j.error_description||j.message||'Sign in failed');return j;
+}
+async function enter(register){
+  if(!LIVE)return toast('Accounts switch on once the site is connected to its database.');
+  const email=$('#email').value.trim(),password=$('#pass').value;
+  if(!email||password.length<8)return toast('Add your email and a password of at least 8 characters.');
+  try{
+    const j=await auth(register?'signup':'token?grant_type=password',register?{email,password,data:{mailbox:token}}:{email,password});
+    const user=j.user||j,k=user.user_metadata&&user.user_metadata.mailbox;
+    if(!j.access_token)return toast('Check your email to confirm, then sign in.',8000);
+    if(k){token=k;store.set('token',k)}
+    $('#pass').value='';$('#account').open=false;toast(register?'Your mailbox is saved.':'Welcome back.');render();
+  }catch(e){toast(e.message,6000)}
+}
+$('#signup').onclick=()=>enter(true);$('#signin').onclick=()=>enter(false);
+$('#demo').hidden=LIVE;
+render();
+setInterval(()=>{const a=document.activeElement;if((view==='inbox'&&!open||view==='sent')&&!(a&&a.tagName==='INPUT'))render()},LIVE?30000:5000);
+})();
+</script>
+
+</body></html>
